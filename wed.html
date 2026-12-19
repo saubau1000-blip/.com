@@ -475,33 +475,6 @@
       (e.metaKey && e.altKey && (k === 'I' || k === 'i' || k === 'J' || k === 'j' || k === 'C' || k === 'c'));
     if (blocked) { e.preventDefault(); e.stopPropagation(); }
   });
-
-  /* lớp phát hiện DevTools (chỉ là cảnh báo thêm, không chặn tuyệt đối được) */
-  var warn = document.createElement('div');
-  warn.id = 'ddWarn';
-  warn.style.cssText = 'position:fixed;inset:0;z-index:999999;background:#040108;color:#F3F0FF;display:none;align-items:center;justify-content:center;text-align:center;font-family:system-ui,sans-serif;padding:24px';
-  warn.innerHTML = '<div><div style="font-size:20px;font-weight:700;margin-bottom:8px">SHOP HUY VIP</div><div style="opacity:.75;font-size:14px">Vui lòng đóng công cụ dành cho lập trình viên để tiếp tục xem trang.</div></div>';
-  document.body.appendChild(warn);
-  var ddActive = false;
-  function setDD(on){
-    if (on === ddActive) return;
-    ddActive = on;
-    warn.style.display = on ? 'flex' : 'none';
-    if (on) {
-      var a = document.getElementById('bgm');
-      if (a) { try { a.pause(); } catch (e) {} }
-    }
-  }
-  var threshold = 160;
-  setInterval(function () {
-    var widthGap = window.outerWidth - window.innerWidth > threshold;
-    var heightGap = window.outerHeight - window.innerHeight > threshold;
-    var t0 = performance.now();
-    // eslint-disable-next-line no-debugger
-    debugger;
-    var dt = performance.now() - t0;
-    setDD(widthGap || heightGap || dt > 100);
-  }, 700);
 })();
 </script>
 </body>
