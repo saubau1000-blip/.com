@@ -435,7 +435,7 @@
 
     // lượt xem: mỗi lần mở trang cộng dồn chung cho tất cả mọi người
     getJSON(API + 'hit/' + VIEW_KEY)
-      .then(function(data){ viewEl.textContent = fmtCount(data.value); })
+      .then(function(data){ viewEl.textContent = fmtCount(BASE_VIEWS + (data.value || 0)); })
       .catch(function(){ viewEl.textContent = fmtCount(BASE_VIEWS); localFallback(); return; });
 
     // tim: đọc số tim chung hiện có (không cộng), chỉ cộng thêm đúng 1 lần cho mỗi máy khi họ bấm tim lần đầu
@@ -451,7 +451,7 @@
     renderLikeBtn();
 
     getJSON(API + 'get/' + LIKE_KEY)
-      .then(function(data){ likeEl.textContent = fmtCount(data.value != null ? data.value : BASE_LIKES); })
+      .then(function(data){ likeEl.textContent = fmtCount(BASE_LIKES + (data.value || 0)); })
       .catch(function(){ likeEl.textContent = fmtCount(BASE_LIKES); });
 
     function toggleLike(){
@@ -462,7 +462,7 @@
         sentLike = true;
         localStorage.setItem('shv_liked_sent', '1');
         getJSON(API + 'hit/' + LIKE_KEY)
-          .then(function(data){ likeEl.textContent = fmtCount(data.value); })
+          .then(function(data){ likeEl.textContent = fmtCount(BASE_LIKES + (data.value || 0)); })
           .catch(function(){ /* API lỗi thì thôi, số hiện tại vẫn giữ nguyên */ });
       }
       // bấm bỏ tim (unlike): chỉ ẩn icon trên máy mình, không trừ số chung
